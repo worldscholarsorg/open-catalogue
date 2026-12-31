@@ -1,0 +1,82 @@
+[
+ {
+  "code": "ajbm",
+  "title": "American Journal of Business and Management",
+  "issn_online": "2167-9614",
+  "issn_print": "2167-9606",
+  "first_year": 2012,
+  "scope": "How organizations are led, financed and governed.",
+  "url": "https://www.worldscholars.org/ajbm",
+  "feed": "https://www.worldscholars.org/ajbm/oai"
+ },
+ {
+  "code": "ajhe",
+  "title": "American Journal of Human Ecology",
+  "issn_online": "2167-9630",
+  "issn_print": "2167-9622",
+  "first_year": 2012,
+  "scope": "People and their environments.",
+  "url": "https://www.worldscholars.org/ajhe",
+  "feed": "https://www.worldscholars.org/ajhe/oai"
+ },
+ {
+  "code": "ajhss",
+  "title": "American Journal of Humanities and Social Sciences",
+  "issn_online": "2329-079X",
+  "issn_print": "2329-0781",
+  "first_year": 2013,
+  "scope": "Human societies, cultures and behavior.",
+  "url": "https://www.worldscholars.org/ajhss",
+  "feed": "https://www.worldscholars.org/ajhss/oai"
+ },
+ {
+  "code": "ajtr",
+  "title": "American Journal of Tourism Research",
+  "issn_online": "2168-3794",
+  "issn_print": "2168-3786",
+  "first_year": 2012,
+  "scope": "The economics, culture, planning and sustainability of tourism.",
+  "url": "https://www.worldscholars.org/ajtr",
+  "feed": "https://www.worldscholars.org/ajtr/oai"
+ },
+ {
+  "code": "ijcd",
+  "title": "International Journal of Community Development",
+  "issn_online": "2330-2887",
+  "issn_print": "2330-2879",
+  "first_year": 2013,
+  "scope": "Research and practice in community development.",
+  "url": "https://www.worldscholars.org/ijcd",
+  "feed": "https://www.worldscholars.org/ijcd/oai"
+ },
+ {
+  "code": "ijcs",
+  "title": "International Journal of Cooperative Studies",
+  "issn_online": "2168-264X",
+  "issn_print": "2168-2631",
+  "first_year": 2012,
+  "scope": "The theory and practice of cooperation.",
+  "url": "https://www.worldscholars.org/ijcs",
+  "feed": "https://www.worldscholars.org/ijcs/oai"
+ },
+ {
+  "code": "ijds",
+  "title": "International Journal of Developing Societies",
+  "issn_online": "2168-1791",
+  "issn_print": "2168-1783",
+  "first_year": 2012,
+  "scope": "Social, political, cultural and economic life in developing countries.",
+  "url": "https://www.worldscholars.org/ijds",
+  "feed": "https://www.worldscholars.org/ijds/oai"
+ },
+ {
+  "code": "jss",
+  "title": "Journal of Sustainable Society",
+  "issn_online": "2168-2593",
+  "issn_print": "2168-2585",
+  "first_year": 2012,
+  "scope": "Society and sustainable development.",
+  "url": "https://www.worldscholars.org/jss",
+  "feed": "https://www.worldscholars.org/jss/oai"
+ }
+]
