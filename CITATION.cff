@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: World Scholars Open Catalogue
+message: If you use this catalogue, please cite it.
+type: dataset
+authors:
+  - name: World Scholars, LLC
+    website: https://www.worldscholars.org
+license: CC0-1.0
+url: https://www.worldscholars.org
+abstract: Bibliographic records of the articles published in the eight World Scholars journals since 2012.
