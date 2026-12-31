@@ -5,6 +5,7 @@ type: dataset
 authors:
   - name: World Scholars, LLC
     website: https://www.worldscholars.org
+doi: 10.5281/zenodo.25823938
 license: CC0-1.0
 url: https://www.worldscholars.org
 abstract: Bibliographic records of the articles published in the eight World Scholars journals since 2012.
