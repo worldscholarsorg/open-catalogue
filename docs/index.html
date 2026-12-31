@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Scholars Open Catalogue: eight journals, one search</title>
+<meta name="description" content="Search every article published in the eight World Scholars journals since 2012, and download the records as CSV, JSON or BibTeX.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"World Scholars Open Catalogue","description":"Bibliographic records of the articles published in the eight World Scholars journals since 2012: title, authors, year, volume, issue, pages, article link and registered DOI.","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"temporalCoverage":"2012/..","creator":{"@type":"Organization","name":"World Scholars, LLC","url":"https://www.worldscholars.org/"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://raw.githubusercontent.com/worldscholarsorg/open-catalogue/main/data/articles.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/worldscholarsorg/open-catalogue/main/data/articles.json"}]}
+</script>
+<style>
+:root{--ink:#16202c;--soft:#566170;--rule:#d9d6c9;--paper:#fcfbf6;--navy:#14284a;--serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;justify-content:space-between;gap:20px;padding-block:18px;font-size:15px}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
+header a{text-decoration:none}header strong{font-weight:600}
+h1{font:400 clamp(30px,4.6vw,46px)/1.15 var(--serif);margin:52px 0 10px;text-wrap:balance}
+.lead{max-width:62ch;color:var(--soft);margin:0 0 30px}
+form{display:grid;grid-template-columns:1fr 300px 130px;gap:12px}
+label span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:inherit;padding:11px 12px;border:1px solid #a9afb7;border-radius:3px;background:#fff}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#n{margin:22px 0 0;font-size:15px;color:var(--soft)}
+ol{list-style:none;margin:8px 0 0;padding:0}
+li{padding:18px 0;border-top:1px solid var(--rule)}
+li h2{font:400 21px/1.35 var(--serif);margin:0 0 3px}
+li h2 a{text-decoration:none}li h2 a:hover{text-decoration:underline}
+li p{margin:0;font-size:15.5px;color:var(--soft);overflow-wrap:anywhere}
+button{font:inherit;background:none;border:1px solid var(--navy);color:var(--navy);padding:10px 22px;border-radius:3px;cursor:pointer;margin:14px 0}
+section{border-top:1px solid var(--rule);margin-top:44px;padding-top:26px}
+section h2{font:400 26px/1.25 var(--serif);margin:0 0 8px}
+section p{max-width:66ch}
+footer{border-top:1px solid var(--rule);margin-top:52px;padding:22px 0 40px;font-size:15px;color:var(--soft)}
+@media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}h1{margin-top:34px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://www.worldscholars.org/"><strong>World Scholars</strong></a><a href="https://www.worldscholars.org/journals">Journals</a></div></header>
+<main class="wrap">
+<h1>Eight journals, one search</h1>
+<p class="lead">Every article published in the World Scholars journals since 2012. Search by title, author or year, then read the article on its journal page.</p>
+<form role="search" onsubmit="return false">
+<label><span>Title or author</span><input id="q" type="search" autocomplete="off"></label>
+<label><span>Journal</span><select id="j"><option value="">All journals</option></select></label>
+<label><span>Year</span><select id="y"><option value="">All years</option></select></label>
+</form>
+<p id="n" role="status">Loading the catalogue…</p>
+<ol id="list"></ol>
+<button id="more" hidden>Show more</button>
+<section>
+<h2>Take the records with you</h2>
+<p>The same records are available as a <a href="https://github.com/worldscholarsorg/open-catalogue/blob/main/data/articles.csv">table (CSV)</a>, as <a href="https://github.com/worldscholarsorg/open-catalogue/blob/main/data/articles.json">JSON</a>, and as <a href="https://github.com/worldscholarsorg/open-catalogue/tree/main/data/bibtex">BibTeX files for your reference manager</a>. The records are released under CC0. Each article keeps its own copyright and license.</p>
+</section>
+</main>
+<footer class="wrap">World Scholars, LLC. Independent academic publisher since 2012. <a href="mailto:info@worldscholars.org">info@worldscholars.org</a></footer>
+<script>
+const J={AJBM:"American Journal of Business and Management",AJHE:"American Journal of Human Ecology",AJHSS:"American Journal of Humanities and Social Sciences",AJTR:"American Journal of Tourism Research",IJCD:"International Journal of Community Development",IJCS:"International Journal of Cooperative Studies",IJDS:"International Journal of Developing Societies",JSS:"Journal of Sustainable Society"};
+const $=id=>document.getElementById(id),el=(t,x,a={})=>Object.assign(document.createElement(t),{textContent:x||""},a);
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const flip=s=>s.split("; ").map(a=>a.includes(", ")?a.split(", ").reverse().join(" "):a).join(", ");
+let rows=[],hits=[],shown=0;
+for(const k in J)$("j").append(new Option(J[k],k));
+function more(){
+  for(const r of hits.slice(shown,shown+25)){
+    const [code,title,au,year,vol,no,pp,id,doi]=r,li=el("li"),h=el("h2"),base="https://www.worldscholars.org/"+code.toLowerCase()+"/article/view/"+id;
+    h.append(el("a",title,{href:base}));li.append(h,el("p",flip(au)));
+    const p=el("p",J[code]+(vol?", "+vol+(no?"("+no+")":""):"")+(pp?", "+pp.replace(/-/g,"–"):"")+" ("+year+")");
+    if(doi)p.append(" · ",el("a","doi.org/"+doi,{href:"https://doi.org/"+doi}));
+    li.append(p);$("list").append(li);
+  }
+  shown=Math.min(shown+25,hits.length);$("more").hidden=shown>=hits.length;
+}
+function find(){
+  const w=fold($("q").value).split(/\s+/).filter(Boolean),j=$("j").value,y=$("y").value;
+  hits=rows.filter(r=>(!j||r[0]===j)&&(!y||r[3]==y)&&w.every(x=>r.t.includes(x)));
+  $("list").textContent="";shown=0;
+  $("n").textContent=hits.length?hits.length+(hits.length===1?" article":" articles"):"No article matches. Try fewer words, or choose All journals.";
+  more();
+}
+fetch("articles.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  rows=d.sort((a,b)=>b[3]-a[3]);rows.forEach(r=>r.t=fold(r[1]+" "+r[2]+" "+flip(r[2])+" "+r[3]));
+  [...new Set(rows.map(r=>r[3]))].forEach(y=>$("y").append(new Option(y,y)));
+  $("q").oninput=$("j").onchange=$("y").onchange=find;$("more").onclick=more;find();
+}).catch(()=>{$("n").textContent="The catalogue could not load. Please reload the page, or visit worldscholars.org."});
+</script>
+</body>
+</html>
