@@ -1,0 +1,14 @@
+name: Correct a record
+description: A title, author name, page range or link in the catalogue is wrong.
+title: "Correction: "
+body:
+  - type: input
+    id: article
+    attributes: {label: Article page, placeholder: "https://www.worldscholars.org/..."}
+    validations: {required: true}
+  - type: textarea
+    id: wrong
+    attributes: {label: "What is wrong, and what should it say?"}
+    validations: {required: true}
+  - type: markdown
+    attributes: {value: "Please do not post personal details here. Questions about a manuscript go to info@worldscholars.org."}
