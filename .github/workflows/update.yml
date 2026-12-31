@@ -1,0 +1,23 @@
+name: Update the catalogue
+on:
+  schedule:
+    - cron: "23 7 * * 1"   # every Monday
+  workflow_dispatch:
+  push:
+    paths: ["scripts/build.py", "data/journals.json"]
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py
+      - name: Save only if something changed
+        run: |
+          git config user.name "World Scholars"
+          git config user.email "info@worldscholars.org"
+          git add data docs/articles.json
+          git diff --cached --quiet || (git commit -m "Update the catalogue" && git push)
